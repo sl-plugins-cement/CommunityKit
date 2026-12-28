@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Only the sources free of game types; the rest compile in each plugin's build. -->
+    <Compile Include="KitChecks.cs" />
+    <Compile Include="../src/TextSafety.cs" Link="TextSafety.cs" />
+    <Compile Include="../src/RespawnMath.cs" Link="RespawnMath.cs" />
+    <Compile Include="../src/DoNotTrackStore.cs" Link="DoNotTrackStore.cs" />
+    <Compile Include="../src/ColorRamp.cs" Link="ColorRamp.cs" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

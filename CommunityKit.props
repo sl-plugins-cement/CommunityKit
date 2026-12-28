@@ -1,0 +1,14 @@
+<Project>
+  <!--
+    Compiles the CommunityKit sources into the importing plugin, so a server bundle ships no extra DLL and two
+    plugins can never load clashing versions. The importing project supplies the game, LabAPI and HsmAdapter
+    references. Import it after the project's own properties:
+
+      <Import Project="$(CommunityKitProps)" />
+
+    Set CommunityKitProps to this file's path, in the project or with -p:CommunityKitProps=<path>\CommunityKit.props.
+  -->
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)src\**\*.cs" Link="CommunityKit\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
