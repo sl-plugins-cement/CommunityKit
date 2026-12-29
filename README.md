@@ -2,6 +2,61 @@
 
 English | [简体中文](README.zh-CN.md)
 
+CommunityKit is two things:
+
+- an [installable plugin](#the-plugin) with popular community-server features, each off until you turn it on;
+- [shared source](#shared-source) for plugin developers.
+
+## The plugin
+
+For SCP:SL 14.2 and LabAPI 1.1. No Harmony patches.
+
+### Install
+
+1. Install [HintServiceMeow](https://github.com/MeowServer/HintServiceMeow/releases) 5.5 and its `0Harmony.dll` dependency.
+2. Download the zip from [Releases](https://github.com/sl-plugins-cement/CommunityKit/releases) and copy `CommunityKit.dll` and
+   `HsmAdapter.dll` into `LabAPI/plugins/<port>/` (or `global`). Keep only one `HsmAdapter.dll`.
+3. Start the server once, then edit `LabAPI/configs/<port>/CommunityKit/config.yml` and restart.
+
+### Features
+
+| Setting | Effect |
+| --- | --- |
+| `infinite_ammo` | Reserve ammo never runs out; magazines still need reloading |
+| `infinite_stamina` | Humans never run out of stamina |
+| `cola_no_damage` | SCP-207 no longer drains health |
+| `scp_items_compatible` | SCP-207, SCP-207? and SCP-1853 work together: no poison, no explosion |
+| `scp500_full_heal` | SCP-500 restores all health at once |
+| `scp500_keeps_scp_effects` | SCP-500 leaves SCP-207, SCP-207? and SCP-1853 active |
+| `scp500_keeps_negative_effects` | SCP-500 leaves effects such as poison and burns active |
+| `candy` | Pink candy chance, and how many candies a player may take per life |
+| `scp_regen` | SCPs that stand still regenerate health |
+| `hud` | Active effects with time left, teammates with health, spectator count, respawn countdown |
+| `surrender` | Class-D and Scientists type `.tx` in the player console: they and the other side can no longer hurt or cuff each other, and escaping joins that side |
+| `civilian_protection` | Enemy humans cannot hurt unarmed Class-D and Scientists until they attack |
+| `guard_escape` | Facility Guards can escape and change role |
+
+On-screen text and replies are Chinese by default; set `language: en` for English.
+
+### Limits
+
+- Halloween candies are built into the game's Halloween version. A plugin cannot turn them on for the rest of the year.
+  During the event, the pink chance and candy limit apply to them too.
+- Turn a feature off here if another plugin already does the same, such as RespawnTimer or a candy plugin.
+- For protection right after spawning, use the game's own `spawn_protect_enabled` server setting.
+
+### Build
+
+Clone [HsmAdapter](https://github.com/sl-plugins-cement/HsmAdapter) beside this repository, then:
+
+```powershell
+dotnet build plugin/CommunityKit.csproj -c Release
+```
+
+Pass `-p:SCP_SL_MANAGED=<path>` if the dedicated server is not in the default Steam folder.
+
+## Shared source
+
 Shared source for community-server plugins: the progression, round readouts and HUD placement that
 server-specific bundles (levels, titles, a status HUD) otherwise rebuild for each server. A plugin
 compiles these sources into its own assembly, so a server bundle ships no extra DLL and two plugins can
@@ -9,7 +64,7 @@ never load clashing versions. Each plugin keeps its own text, colours, award amo
 
 The kit targets SCP:SL 14.x and LabAPI 1.1 and draws through [HsmAdapter](https://github.com/sl-plugins-cement/HsmAdapter).
 
-## Use
+### Use
 
 Import the props file after the project's own properties. The importing project supplies the game,
 LabAPI and HsmAdapter references, including `Pooling` for `ScpRoster`.
@@ -22,7 +77,7 @@ Clone this repository beside your plugin and set `CommunityKitProps` to the full
 in the project or with `-p:CommunityKitProps=<path>/CommunityKit.props`. Keep the kit's `LICENSE` with any source
 release that includes these files. Types are `internal` except `PanelPosition`, which LabAPI's YAML config serializes.
 
-## Contents
+### Contents
 
 | Type | Provides |
 | --- | --- |
@@ -44,7 +99,7 @@ edge or up to 240 px past it, which stays on screen at 16:9 and 16:10. The line 
 does not wrap. On a spectator's screen the native option checkboxes start near x 1635, so text that
 spectators see should end left of that.
 
-## Checks
+### Checks
 
 ```powershell
 dotnet run --project tests/KitChecks.csproj -c Release
