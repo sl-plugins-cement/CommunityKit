@@ -87,8 +87,8 @@ internal sealed class Civilians : IFeature
         string[] lines =
         {
             T("投降成功。", "You surrendered."),
-            T($"你和{side}不能互相伤害。", $"You and {side} cannot hurt each other."),
-            T($"撤离后将加入{side}。", "Escape to join them."),
+            T($"你和{side}不能互相伤害。", "Neither side can hurt the other."),
+            T($"撤离后将加入{side}。", $"Escape to join {side}."),
         };
         reply = string.Join(CommunityKitPlugin.English ? " " : string.Empty, lines);
         Notice(player, 8, lines);
@@ -152,7 +152,7 @@ internal sealed class Civilians : IFeature
     {
         if (!ev.IsAllowed || HasSurrendered(ev.Player) == HasSurrendered(ev.Target)) return;
         ev.IsAllowed = false;
-        Notice(ev.Player, 2, T("投降者与对方不能互相捆绑", "A surrendered player cannot cuff or be cuffed"));
+        Notice(ev.Player, 2, T("投降者与对方不能互相捆绑", "Surrender rules out cuffing"));
     }
 
     private static RoleTypeId EscapeRole(RoleTypeId role) => role == RoleTypeId.ClassD ? RoleTypeId.NtfPrivate : RoleTypeId.ChaosConscript;
