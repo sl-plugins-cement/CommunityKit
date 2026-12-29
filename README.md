@@ -1,5 +1,7 @@
 # CommunityKit
 
+English | [简体中文](README.zh-CN.md)
+
 Shared source for community-server plugins: the progression, round readouts and HUD placement that
 server-specific bundles (levels, titles, a status HUD) otherwise rebuild for each server. A plugin
 compiles these sources into its own assembly, so a server bundle ships no extra DLL and two plugins can
@@ -51,37 +53,38 @@ dotnet run --project tests/KitChecks.csproj -c Release
 checks text cleaning, the wave-timer arithmetic, Do Not Track bookkeeping and colour ramps. The parts
 that need the game are exercised by each consumer's client walkthroughs.
 
-## 推荐开源插件
+## Recommended open-source plugins
 
-社区服常用的开源插件，均有 LabAPI 版本。各插件由其作者维护，许可证与支持的游戏版本以各仓库为准；安装前请先在测试服验证。
+Common open-source plugins for community servers, all with a LabAPI version. Each is maintained by its own author; check its
+repository for the license and supported game versions, and try it on a test server before installing.
 
-**基础**
+**Basics**
 
-- MvpSystem（MVP 结算与音乐盒）：https://github.com/MedveMarci/MvpSystem
-- SecretLabNAudio（音频库，播放 MVP 音乐需要）：https://github.com/Axwabo/SecretLabNAudio
-- PlayerBadge（玩家称号，简单版）：https://github.com/kldhsh123/PlayerBadge
-- CustomBadges（自定义称号、彩虹称号，与 PlayerBadge 二选一）：https://github.com/jikekei/CustomBadges
-- RespawnTimer（重生倒计时）：https://github.com/MedveMarci/RespawnTimer
-- KeycardInventoryBypass（背包钥匙卡直接开门）：https://github.com/jikekei/KeycardInventoryBypass
-- UltimateAFK（挂机检测与替换）：https://github.com/NotBrendan/UltimateAFK-LabAPI
-- ModeratorTools（管理员工具）：https://github.com/Axwabo/ModeratorTools
+- MvpSystem (round MVP and music box): https://github.com/MedveMarci/MvpSystem
+- SecretLabNAudio (audio library, needed for MVP music): https://github.com/Axwabo/SecretLabNAudio
+- PlayerBadge (player badges, simple): https://github.com/kldhsh123/PlayerBadge
+- CustomBadges (custom and rainbow badges; use this or PlayerBadge): https://github.com/jikekei/CustomBadges
+- RespawnTimer (respawn countdown): https://github.com/MedveMarci/RespawnTimer
+- KeycardInventoryBypass (open doors with a keycard in the inventory): https://github.com/jikekei/KeycardInventoryBypass
+- UltimateAFK (AFK detection and replacement): https://github.com/NotBrendan/UltimateAFK-LabAPI
+- ModeratorTools (staff tools): https://github.com/Axwabo/ModeratorTools
 
-**可选**
+**Optional**
 
-- XpSystem（等级经验）：https://github.com/MedveMarci/XpSystem
-- LobbyScpSelector（开局大厅与 SCP 自选）：https://github.com/jikekei/LobbyScpSelector
-- WarmupScpSelector（候场空间站与 SCP 自选，与 LobbyScpSelector 二选一，需自行编译）：https://github.com/SL-114514NM/scpsl-custom-room-plugin
-- ScpSwap（SCP 角色交换）：https://github.com/NotBrendan/ScpSwap-LabAPI
-- SpectatorList（观战者列表）：https://github.com/NotBrendan/SpectatorList-LabAPI
-- Infinite_Ammo（无限备弹）：https://github.com/jikekei/Infinite_Ammo
-- ScpProximityChat（SCP 近距离语音）：https://github.com/Axwabo/ScpProximityChat
-- CxChat（文字聊天）：https://github.com/mahuateng497/SCP_SL_Lab_Chat_Plugin
-- AdminAudit（管理员操作审计）：https://github.com/jikekei/AdminAudit
-- AutoEvent（小游戏活动）：https://github.com/MedveMarci/AutoEvent
+- XpSystem (levels and XP): https://github.com/MedveMarci/XpSystem
+- LobbyScpSelector (pre-round lobby and SCP selection): https://github.com/jikekei/LobbyScpSelector
+- WarmupScpSelector (warmup space station and SCP selection; use this or LobbyScpSelector; build from source): https://github.com/SL-114514NM/scpsl-custom-room-plugin
+- ScpSwap (swap SCP roles): https://github.com/NotBrendan/ScpSwap-LabAPI
+- SpectatorList (spectator list): https://github.com/NotBrendan/SpectatorList-LabAPI
+- Infinite_Ammo (infinite reserve ammo): https://github.com/jikekei/Infinite_Ammo
+- ScpProximityChat (SCP proximity voice chat): https://github.com/Axwabo/ScpProximityChat
+- CxChat (text chat): https://github.com/mahuateng497/SCP_SL_Lab_Chat_Plugin
+- AdminAudit (admin action audit): https://github.com/jikekei/AdminAudit
+- AutoEvent (minigames): https://github.com/MedveMarci/AutoEvent
 
-**前置依赖**
+**Dependencies**
 
-- HintServiceMeow（提示框架，HsmAdapter 和 CxChat 在 14.x 上需要）：https://github.com/MeowServer/HintServiceMeow
+- HintServiceMeow (hint framework, needed by HsmAdapter and CxChat on 14.x): https://github.com/MeowServer/HintServiceMeow
 
 ## License
 
