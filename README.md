@@ -51,6 +51,37 @@ dotnet run --project tests/KitChecks.csproj -c Release
 checks text cleaning, the wave-timer arithmetic, Do Not Track bookkeeping and colour ramps. The parts
 that need the game are exercised by each consumer's client walkthroughs.
 
+## 推荐开源插件
+
+社区服常用的开源插件，均有 LabAPI 版本。各插件由其作者维护，许可证与支持的游戏版本以各仓库为准；安装前请先在测试服验证。
+
+**基础**
+
+- MvpSystem（MVP 结算与音乐盒）：https://github.com/MedveMarci/MvpSystem
+- SecretLabNAudio（音频库，播放 MVP 音乐需要）：https://github.com/Axwabo/SecretLabNAudio
+- PlayerBadge（玩家称号，简单版）：https://github.com/kldhsh123/PlayerBadge
+- CustomBadges（自定义称号、彩虹称号，与 PlayerBadge 二选一）：https://github.com/jikekei/CustomBadges
+- RespawnTimer（重生倒计时）：https://github.com/MedveMarci/RespawnTimer
+- KeycardInventoryBypass（背包钥匙卡直接开门）：https://github.com/jikekei/KeycardInventoryBypass
+- UltimateAFK（挂机检测与替换）：https://github.com/NotBrendan/UltimateAFK-LabAPI
+- ModeratorTools（管理员工具）：https://github.com/Axwabo/ModeratorTools
+
+**可选**
+
+- XpSystem（等级经验）：https://github.com/MedveMarci/XpSystem
+- LobbyScpSelector（开局大厅与 SCP 自选）：https://github.com/jikekei/LobbyScpSelector
+- ScpSwap（SCP 角色交换）：https://github.com/NotBrendan/ScpSwap-LabAPI
+- SpectatorList（观战者列表）：https://github.com/NotBrendan/SpectatorList-LabAPI
+- Infinite_Ammo（无限备弹）：https://github.com/jikekei/Infinite_Ammo
+- ScpProximityChat（SCP 近距离语音）：https://github.com/Axwabo/ScpProximityChat
+- CxChat（文字聊天）：https://github.com/mahuateng497/SCP_SL_Lab_Chat_Plugin
+- AdminAudit（管理员操作审计）：https://github.com/jikekei/AdminAudit
+- AutoEvent（小游戏活动）：https://github.com/MedveMarci/AutoEvent
+
+**前置依赖**
+
+- HintServiceMeow（提示框架，HsmAdapter 和 CxChat 在 14.x 上需要）：https://github.com/MeowServer/HintServiceMeow
+
 ## License
 
 [MIT](LICENSE)
