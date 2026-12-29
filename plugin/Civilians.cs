@@ -12,6 +12,7 @@ using LabApi.Events.Handlers;
 using LabApi.Features.Wrappers;
 using PlayerRoles;
 using PlayerStatsSystem;
+using Logger = LabApi.Features.Console.Logger;
 
 namespace CommunityKit.Features;
 
@@ -83,8 +84,14 @@ internal sealed class Civilians : IFeature
         _tags[player.ReferenceHub] = (before, tag);
 
         string side = player.Role == RoleTypeId.ClassD ? T("基金会", "the Foundation") : T("混沌分裂者", "the Chaos Insurgency");
-        reply = T($"投降成功。你和{side}不能互相伤害，撤离后将加入{side}。", $"You surrendered. You and {side} cannot hurt each other, and escaping makes you join them.");
-        Notice(player, reply, 8);
+        string[] lines =
+        {
+            T("投降成功。", "You surrendered."),
+            T($"你和{side}不能互相伤害。", $"You and {side} cannot hurt each other."),
+            T($"撤离后将加入{side}。", "Escape to join them."),
+        };
+        reply = string.Join(CommunityKitPlugin.English ? " " : string.Empty, lines);
+        Notice(player, 8, lines);
         return true;
     }
 
@@ -93,8 +100,13 @@ internal sealed class Civilians : IFeature
     private static bool IsHumanSide(RoleTypeId role) => role.GetFaction() is Faction.FoundationStaff or Faction.FoundationEnemy;
     private bool HasSurrendered(Player player) => IsCivilian(player.Role) && _surrendered.Contains(player.LifeId);
 
-    private void Notice(Player player, string text, float seconds) =>
-        _hints.ShowNotice(player, "civilians", NoticeRegion.Bottom, new[] { new TextRow(22, new TextSpan(text, "#FFD479")) }, 60, duration: seconds);
+    // One line per row: HsmAdapter rejects a notice with a row wider than its region.
+    private void Notice(Player player, float seconds, params string[] lines)
+    {
+        NoticeResult result = _hints.ShowNotice(player, "civilians", NoticeRegion.Bottom,
+            lines.Select(line => new TextRow(22, new TextSpan(line, "#FFD479"))), 30 * lines.Length, duration: seconds);
+        if (result == NoticeResult.DoesNotFit) Logger.Warn("[CommunityKit] A notice did not fit: " + string.Join(" / ", lines));
+    }
 
     private void OnHurting(PlayerHurtingEventArgs ev)
     {
@@ -115,7 +127,7 @@ internal sealed class Civilians : IFeature
         if (reason == null) return;
 
         ev.IsAllowed = false;
-        if (ev.Attacker != null) Notice(ev.Attacker, reason, 2);
+        if (ev.Attacker != null) Notice(ev.Attacker, 2, reason);
     }
 
     private void OnHurt(PlayerHurtEventArgs ev)
@@ -140,7 +152,7 @@ internal sealed class Civilians : IFeature
     {
         if (!ev.IsAllowed || HasSurrendered(ev.Player) == HasSurrendered(ev.Target)) return;
         ev.IsAllowed = false;
-        Notice(ev.Player, T("投降者与对方不能互相捆绑", "A surrendered player cannot cuff or be cuffed"), 2);
+        Notice(ev.Player, 2, T("投降者与对方不能互相捆绑", "A surrendered player cannot cuff or be cuffed"));
     }
 
     private static RoleTypeId EscapeRole(RoleTypeId role) => role == RoleTypeId.ClassD ? RoleTypeId.NtfPrivate : RoleTypeId.ChaosConscript;

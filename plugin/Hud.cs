@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using CustomPlayerEffects;
 using HsmAdapter;
 using LabApi.Features.Wrappers;
@@ -191,6 +192,6 @@ internal static class EffectNames
     {
         string type = effect.GetType().Name;
         if (!CommunityKitPlugin.English && Chinese.TryGetValue(type, out string name)) return name;
-        return effect is ICustomDisplayName custom ? TextSafety.Plain(custom.DisplayName, 24) : type;
+        return effect is ICustomDisplayName custom ? TextSafety.Plain(custom.DisplayName, 24) : Regex.Replace(type, "(?<=[a-z])(?=[A-Z])", " ");
     }
 }
