@@ -70,6 +70,7 @@ that need the game are exercised by each consumer's client walkthroughs.
 
 - XpSystem（等级经验）：https://github.com/MedveMarci/XpSystem
 - LobbyScpSelector（开局大厅与 SCP 自选）：https://github.com/jikekei/LobbyScpSelector
+- WarmupScpSelector（候场空间站与 SCP 自选，与 LobbyScpSelector 二选一，需自行编译）：https://github.com/SL-114514NM/scpsl-custom-room-plugin
 - ScpSwap（SCP 角色交换）：https://github.com/NotBrendan/ScpSwap-LabAPI
 - SpectatorList（观战者列表）：https://github.com/NotBrendan/SpectatorList-LabAPI
 - Infinite_Ammo（无限备弹）：https://github.com/jikekei/Infinite_Ammo
