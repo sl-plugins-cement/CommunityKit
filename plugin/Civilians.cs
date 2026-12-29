@@ -100,11 +100,11 @@ internal sealed class Civilians : IFeature
     private static bool IsHumanSide(RoleTypeId role) => role.GetFaction() is Faction.FoundationStaff or Faction.FoundationEnemy;
     private bool HasSurrendered(Player player) => IsCivilian(player.Role) && _surrendered.Contains(player.LifeId);
 
-    // One line per row: HsmAdapter rejects a notice with a row wider than its region.
+    // HsmAdapter budgets 1.35 x the font size per character in a 900-wide region: 37 characters a row in English, 30 in Chinese.
     private void Notice(Player player, float seconds, params string[] lines)
     {
         NoticeResult result = _hints.ShowNotice(player, "civilians", NoticeRegion.Bottom,
-            lines.Select(line => new TextRow(22, new TextSpan(line, "#FFD479"))), 30 * lines.Length, duration: seconds);
+            lines.Select(line => new TextRow(CommunityKitPlugin.English ? 18 : 22, new TextSpan(line, "#FFD479"))), 30 * lines.Length, duration: seconds);
         if (result == NoticeResult.DoesNotFit) Logger.Warn("[CommunityKit] A notice did not fit: " + string.Join(" / ", lines));
     }
 
